@@ -1,0 +1,21 @@
+name: 기능 제안
+description: 새 화면, 다른 모델 지원, MCP 도구 추가 등
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: 무엇이 필요한가요?
+      description: 어떤 상황에서 무엇을 하고 싶은지 적어 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: 생각해 둔 방법
+      description: 기본 관리 화면에서 같은 기능이 쓰는 RPC 메서드를 알고 있다면 함께 적어 주세요.
+  - type: input
+    id: model
+    attributes:
+      label: 공유기 모델과 펌웨어
+      placeholder: AX3000M / 16.00.0

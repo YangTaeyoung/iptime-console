@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="iptime-console">
+  <defs>
+    <linearGradient id="glow" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#f2c94c" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#f2c94c" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#1c2329" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="320" rx="16" fill="#0d1114"/>
+  <rect width="1280" height="320" rx="16" fill="url(#grid)"/>
+  <path d="M640 250 C700 250 720 120 780 120 S840 210 880 200 S930 90 980 90 S1040 230 1090 180 S1150 140 1180 150 L1180 290 L640 290 Z" fill="url(#glow)"/>
+  <path d="M640 250 C700 250 720 120 780 120 S840 210 880 200 S930 90 980 90 S1040 230 1090 180 S1150 140 1180 150" fill="none" stroke="#f2c94c" stroke-width="3" stroke-linecap="round"/>
+  <path d="M640 270 C700 262 740 200 800 210 S880 250 930 235 S1010 170 1060 200 S1140 230 1180 215" fill="none" stroke="#6a9cf0" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+  <path d="M640 280 C710 276 760 260 820 266 S920 240 980 255 S1100 270 1180 258" fill="none" stroke="#4fc7a8" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+  <g transform="translate(88 96)">
+    <rect width="64" height="64" rx="14" fill="#151b20" stroke="#2b343d"/>
+    <path d="M8 36c6 0 7-18 13-18s5 28 11 28 7-24 13-24 6 12 11 12" fill="none" stroke="#f2c94c" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+  <text x="88" y="214" fill="#eef2f5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="52" font-weight="700" letter-spacing="-1">iptime-console</text>
+  <text x="90" y="254" fill="#8b98a5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="22">ipTIME 공유기를 위한 새 관리 화면 · MCP 서버</text>
+  <text x="1180" y="60" text-anchor="end" fill="#5c6873" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">POST /cgi/service.cgi</text>
+</svg>
