@@ -1,0 +1,298 @@
+.home {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--ground);
+  color: var(--ink);
+}
+
+.home-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  background: var(--rail);
+  border-bottom: 1px solid var(--rail-line);
+}
+.home-model {
+  font-weight: 700;
+  color: var(--rail-ink);
+  letter-spacing: -0.01em;
+}
+.home-admin-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  min-height: var(--control-h);
+  padding: 0 var(--s-2);
+  border-radius: var(--r-m);
+  color: var(--rail-ink-2);
+  font-size: var(--t-s);
+  text-decoration: none;
+}
+.home-admin-link:hover {
+  background: var(--rail-hover);
+  color: var(--rail-ink);
+}
+.home-admin-link svg {
+  width: 16px;
+  height: 16px;
+}
+
+.home-main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--s-5) var(--s-4) var(--s-8);
+  display: grid;
+  gap: var(--s-5);
+}
+
+.home-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  padding: var(--s-5);
+}
+.home-quiet {
+  color: var(--ink-2);
+}
+
+/* 인터넷 상태 */
+.home-internet {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-4);
+  padding: var(--s-6) var(--s-5);
+}
+.home-internet.is-ok {
+  background: var(--tint-green);
+  border-color: transparent;
+}
+.home-internet.is-bad {
+  background: var(--tint-red);
+  border-color: transparent;
+}
+.home-internet-mark {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 0.55rem;
+  border-radius: 50%;
+  background: var(--ink-3);
+}
+.is-ok .home-internet-mark {
+  background: var(--ok);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--ok) 22%, transparent);
+}
+.is-bad .home-internet-mark {
+  background: var(--bad);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--bad) 22%, transparent);
+  animation: home-pulse 1.6s ease-in-out infinite;
+}
+.home-internet-title {
+  font-size: var(--t-xl);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.is-ok .home-internet-title {
+  color: var(--green-deep);
+}
+.is-bad .home-internet-title {
+  color: var(--red-deep);
+}
+.home-internet-body {
+  margin-top: var(--s-2);
+  font-size: var(--t-l);
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+@keyframes home-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-bad .home-internet-mark {
+    animation: none;
+  }
+}
+
+/* 숫자 카드 */
+.home-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--s-4);
+}
+.home-stat {
+  display: grid;
+  align-content: start;
+  gap: var(--s-2);
+}
+.home-stat-label {
+  font-size: var(--t-m);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.home-stat-value {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-1);
+}
+.home-num {
+  font-family: var(--mono);
+  font-size: 3rem;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.home-unit {
+  font-size: var(--t-l);
+  color: var(--ink-2);
+}
+.home-stat-note {
+  font-size: var(--t-s);
+  color: var(--ink-3);
+}
+.home-mono {
+  font-family: var(--mono);
+  color: var(--ink-2);
+}
+
+/* 구역 */
+.home-section {
+  display: grid;
+  gap: var(--s-3);
+}
+.home-section-title {
+  font-size: var(--t-l);
+  font-weight: 700;
+}
+.home-section-desc {
+  margin-top: calc(var(--s-2) * -1);
+  color: var(--ink-2);
+}
+
+/* 와이파이 */
+.home-wifi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  gap: var(--s-4);
+}
+.home-wifi {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--s-5);
+}
+.home-wifi .wifi-qr {
+  width: 180px;
+}
+.home-wifi-info {
+  min-width: 0;
+  display: grid;
+  gap: var(--s-2);
+}
+.home-wifi-kind {
+  font-size: var(--t-s);
+  color: var(--ink-3);
+}
+.home-wifi-name {
+  font-size: var(--t-l);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.home-wifi-hint {
+  font-size: var(--t-s);
+  color: var(--ink-2);
+}
+.home-wifi-rows {
+  margin: var(--s-2) 0 0;
+}
+.home-wifi-rows .wifi-share-row {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 560px) {
+  .home-main {
+    padding-top: var(--s-4);
+    gap: var(--s-4);
+  }
+  .home-card {
+    padding: var(--s-4);
+  }
+  .home-internet {
+    padding: var(--s-5) var(--s-4);
+  }
+  .home-internet-title {
+    font-size: 2rem;
+  }
+  .home-internet-body {
+    font-size: var(--t-m);
+  }
+  .home-wifi {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+  .home-wifi .wifi-qr {
+    width: min(100%, 240px);
+  }
+  .home-wifi-info {
+    width: 100%;
+  }
+  .home-wifi-rows {
+    text-align: left;
+  }
+}
+
+/* 메시 공유기 */
+.home-nodes {
+  list-style: none;
+  margin: 0;
+  padding: var(--s-2) var(--s-5);
+}
+.home-node {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-3) 0;
+  font-size: var(--t-l);
+}
+.home-node + .home-node {
+  border-top: 1px solid var(--line-soft);
+}
+.home-node-mark {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.home-node.is-ok .home-node-mark {
+  background: var(--ok);
+}
+.home-node.is-bad .home-node-mark {
+  background: var(--bad);
+}
+.home-node-name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.home-node-state {
+  font-size: var(--t-m);
+  color: var(--ink-2);
+}
+.home-node.is-bad .home-node-state {
+  color: var(--red-deep);
+  font-weight: 600;
+}
+@media (max-width: 560px) {
+  .home-nodes {
+    padding: var(--s-1) var(--s-4);
+  }
+}

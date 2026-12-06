@@ -1,0 +1,173 @@
+/* 시스템 그룹 화면 보조 스타일 */
+
+.sys-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+.sys-row > .input,
+.sys-row > .input-wrap,
+.sys-row > .select-wrap {
+  width: auto;
+  min-width: 96px;
+  max-width: 160px;
+}
+.sys-row-text {
+  color: var(--ink-2);
+}
+
+.sys-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  padding: var(--s-3) 0;
+}
+
+.sys-phrase {
+  display: grid;
+  gap: var(--s-2);
+  color: var(--ink-2);
+}
+
+.sys-file {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+}
+.sys-file .btn {
+  cursor: pointer;
+}
+.sys-file .btn:focus-within {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.sys-file-name {
+  font-size: var(--t-s);
+  overflow-wrap: anywhere;
+}
+.sys-file-name.is-empty {
+  color: var(--ink-3);
+}
+
+.sys-captcha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+}
+.sys-captcha img {
+  display: block;
+  width: 160px;
+  height: 48px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+/* 단계형 동작 칸: 1px 헤어라인으로 나눈 칸 그리드 */
+.sys-cells {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin: var(--s-3) 0;
+}
+.sys-cell {
+  display: grid;
+  align-content: space-between;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  background: var(--surface);
+}
+.sys-cell h3 {
+  font-size: var(--t-m);
+  font-weight: 700;
+}
+.sys-cell p {
+  color: var(--ink-2);
+  font-size: var(--t-s);
+}
+.sys-cell-danger h3 {
+  color: var(--red-deep);
+}
+
+/* 진행률 막대 */
+.sys-progress {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-3) 0;
+}
+.sys-progress-track {
+  height: 8px;
+  background: var(--surface-sunk);
+}
+.sys-progress-fill {
+  height: 100%;
+  background: var(--green);
+  transition: width var(--dur) var(--ease-out);
+}
+.sys-progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-3);
+  font-size: var(--t-s);
+  color: var(--ink-2);
+}
+
+.sys-clock {
+  font-size: var(--t-l);
+  font-weight: 700;
+}
+
+.sys-days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-3);
+}
+
+.sys-sub-block {
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-3) 0;
+  border-top: 1px solid var(--line-soft);
+}
+.sys-sub-title {
+  font-weight: 700;
+}
+
+.sys-muted {
+  opacity: 0.55;
+}
+
+.autologin {
+  display: grid;
+  gap: var(--s-3);
+}
+.autologin-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+.autologin-head p {
+  max-width: 62ch;
+  font-size: var(--t-s);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.autologin-device {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+}
+.autologin-empty {
+  color: var(--ink-3);
+}
+@media (max-width: 640px) {
+  .autologin-head {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,147 @@
+.sc-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s-2);
+}
+.sc-range {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s-2);
+  max-width: 420px;
+}
+.sc-range > span,
+.sc-dim {
+  color: var(--ink-3);
+}
+.sc-note {
+  color: var(--ink-2);
+  padding-top: 8px;
+}
+.sc-summary {
+  padding: var(--s-2) var(--s-3);
+  background: var(--surface-sunk);
+  font-weight: 600;
+  font-size: var(--t-s);
+}
+.sc-bad {
+  color: var(--red-deep);
+  font-weight: 700;
+}
+.sc-muted {
+  opacity: 0.5;
+  pointer-events: none;
+}
+@media (max-width: 560px) {
+  .sc-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 요일·날짜 칸 ---------- */
+.sc-days,
+.sc-mdays {
+  display: grid;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+.sc-days {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.sc-mdays {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.sc-day {
+  height: var(--control-h);
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sc-day:hover {
+  background: var(--surface-sunk);
+}
+.sc-day.is-on {
+  background: var(--ink);
+  color: var(--surface);
+}
+.sc-day:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+.sc-quick {
+  display: flex;
+  gap: var(--s-3);
+}
+.sc-link {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--blue-deep);
+  font: inherit;
+  font-size: var(--t-s);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- 칸 그리드 수치 ---------- */
+.sc-cells {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  background: var(--surface);
+}
+.sc-cell {
+  display: grid;
+  gap: 4px;
+  padding: var(--s-3) var(--s-4);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.sc-cell-label {
+  font-size: var(--t-s);
+  color: var(--ink-3);
+  font-weight: 600;
+}
+.sc-cell-value {
+  font-size: var(--t-l);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.sc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.sc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 4px 4px 4px var(--s-3);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-weight: 600;
+}
+.sc-chip .icon-btn {
+  width: 28px;
+  height: 28px;
+}
+.sc-country-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  max-height: 360px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  padding: var(--s-2) var(--s-3);
+  gap: 2px var(--s-3);
+}
+.sc-dimmed {
+  opacity: 0.6;
+}

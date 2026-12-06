@@ -1,0 +1,21 @@
+services:
+  web:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:14440:80"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./site:/srv:ro
+    depends_on:
+      - mcp
+
+  mcp:
+    build: ./mcp
+    restart: unless-stopped
+    env_file:
+      - ./mcp.env
+    environment:
+      TOKEN_FILE: /data/tokens.json
+    volumes:
+      - ./mcp-data:/data

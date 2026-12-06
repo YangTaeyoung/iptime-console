@@ -1,0 +1,84 @@
+.rt-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s-2);
+}
+.rt-range {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s-2);
+  max-width: 420px;
+}
+.rt-range > span {
+  color: var(--ink-3);
+}
+.rt-dim {
+  color: var(--ink-3);
+}
+.rt-muted {
+  opacity: 0.55;
+}
+@media (max-width: 560px) {
+  .rt-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 포트 칸 ---------- */
+.rt-ports {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  background: var(--surface);
+}
+.rt-port {
+  display: grid;
+  gap: var(--s-3);
+  align-content: start;
+  padding: var(--s-4);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.rt-port-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+.rt-port-mark {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  background: var(--series-lan);
+}
+.rt-port-wan .rt-port-mark {
+  background: var(--series-wan);
+}
+.rt-port-down .rt-port-mark {
+  background: transparent;
+  box-sizing: border-box;
+  border: 2px solid var(--ink-3);
+}
+.rt-port-name {
+  font-weight: 800;
+  font-size: var(--t-m);
+}
+.rt-port-link {
+  font-size: var(--t-l);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.rt-port-actions {
+  display: flex;
+  gap: var(--s-2);
+  align-items: center;
+}
+.rt-port-actions > .select-wrap {
+  flex: 1;
+  min-width: 0;
+}
+.rt-bad {
+  color: var(--red-deep);
+  font-weight: 700;
+}

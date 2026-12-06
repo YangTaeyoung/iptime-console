@@ -1,0 +1,70 @@
+/* QR 카드: 테마와 상관없이 흰 바탕에 검은 점으로 그린다 */
+.wifi-qr {
+  --qr-paper: #ffffff;
+  --qr-ink: var(--scope-bg);
+  display: block;
+  width: 100%;
+  max-width: var(--qr-size, 240px);
+  aspect-ratio: 1;
+  background: var(--qr-paper);
+  border-radius: var(--r-m);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.wifi-qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.wifi-qr path {
+  fill: var(--qr-ink);
+}
+
+.wifi-share {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-4);
+  color: var(--ink);
+}
+.wifi-share-hint {
+  color: var(--ink-2);
+  text-align: center;
+}
+.wifi-share-rows {
+  width: 100%;
+  display: grid;
+  gap: var(--s-2);
+  margin: 0;
+}
+.wifi-share-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: var(--control-h);
+  padding: var(--s-2) var(--s-3);
+  background: var(--surface-sunk);
+  border-radius: var(--r-m);
+}
+.wifi-share-row dt {
+  flex: none;
+  width: 4.5em;
+  color: var(--ink-3);
+  font-size: var(--t-s);
+}
+.wifi-share-row dd {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.wifi-share-row .btn {
+  flex: none;
+}
+.wifi-secret {
+  font-family: var(--mono);
+  font-weight: 500;
+}
+.wifi-secret.is-masked {
+  letter-spacing: 0.15em;
+  color: var(--ink-3);
+}

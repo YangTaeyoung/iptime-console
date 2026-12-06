@@ -1,0 +1,40 @@
+{
+	admin off
+	auto_https off
+}
+
+:80 {
+	encode zstd gzip
+
+	@router path /cgi/* /captcha/* /ui /ui/*
+	handle @router {
+		reverse_proxy 192.168.0.1:80 {
+			flush_interval -1
+			transport http {
+				dial_timeout 5s
+				response_header_timeout 90s
+				max_conns_per_host 3
+			}
+		}
+	}
+
+	@mcp path /mcp /mcp/* /mcp-admin/*
+	handle @mcp {
+		reverse_proxy mcp:8787 {
+			flush_interval -1
+		}
+	}
+
+	handle /_app/* {
+		root * /srv
+		header Cache-Control "public, max-age=31536000, immutable"
+		file_server
+	}
+
+	handle {
+		root * /srv
+		header Cache-Control "no-cache"
+		try_files {path} /index.html
+		file_server
+	}
+}

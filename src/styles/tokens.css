@@ -1,0 +1,203 @@
+/*
+ * 계측기 패널: 장비 하우징(배경·레일·표면) 위에 항상 어두운 스코프 화면이 박혀 있다.
+ * 라이트/다크는 하우징만 바뀌고, 스코프와 트레이스 색은 두 테마에서 같다.
+ */
+:root {
+  color-scheme: light;
+
+  --ground: #eceff1;
+  --surface: #ffffff;
+  --surface-sunk: #f4f6f7;
+  --surface-hover: #f0f2f4;
+  --ink: #13171b;
+  --ink-2: #4a535c;
+  --ink-3: #69727b;
+  --line: #d4d9dd;
+  --line-soft: #e6e9ec;
+  --line-strong: #b9c0c6;
+
+  --rail: #f7f8f9;
+  --rail-raised: #e9ecef;
+  --rail-hover: #eff1f3;
+  --rail-ink: #13171b;
+  --rail-ink-2: #5a636c;
+  --rail-line: #dde1e4;
+
+  --blue: #1562c6;
+  --blue-deep: #0e4b9b;
+  --blue-light: #5b8fe0;
+  --red: #cf3a2b;
+  --red-deep: #a82a1e;
+  --yellow: #d99a00;
+  --yellow-deep: #835c00;
+  --green: #11804a;
+  --green-deep: #0b6338;
+
+  --tint-blue: #e8f0fb;
+  --tint-red: #fcebe9;
+  --tint-yellow: #fdf4de;
+  --tint-green: #e5f3eb;
+
+  --on-accent: #ffffff;
+  --on-ink: #ffffff;
+  --overlay: rgb(10 14 18 / 0.42);
+  --shadow-pop: 0 10px 30px -8px rgb(10 14 18 / 0.28), 0 2px 6px rgb(10 14 18 / 0.08);
+  --selection: #cfe0f8;
+  --scrollbar: #b8bfc6;
+  --code-bg: #12161a;
+  --code-ink: #e3e7eb;
+
+  /* 스코프 화면: 두 테마 공통 */
+  --scope-bg: #0d1114;
+  --scope-grid: #1e252c;
+  --scope-axis: #2b343d;
+  --scope-ink: #c8d0d8;
+  --scope-ink-2: #7d8893;
+  --trace-wan: #f2c94c;
+  --trace-wan-up: #e8935a;
+  --trace-lan: #6ea8ff;
+  --trace-5g: #4fd1c5;
+  --trace-2g: #b69cff;
+  --trace-6g: #ff7eb6;
+
+  /* 표면(흰/어두운 하우징) 위에서 쓰는 계열 색 */
+  --series-wan: #b07d00;
+  --series-wan-up: #c4622a;
+  --series-lan: #2f6fd6;
+  --series-5g: #0b8a9b;
+  --series-2g: #7356c4;
+  --series-6g: #c23f79;
+  --chart-down: #2f6fd6;
+  --chart-up: #c4622a;
+
+  --ok: var(--green);
+  --warn: var(--yellow);
+  --bad: var(--red);
+
+  --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --t-s: 0.8125rem;
+  --t-m: 0.9375rem;
+  --t-l: 1.25rem;
+  --t-xl: 2.25rem;
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 40px;
+  --s-8: 56px;
+
+  --r-s: 4px;
+  --r-m: 6px;
+  --r-l: 10px;
+
+  --rail-w: 244px;
+  --aside-w: 360px;
+  --control-h: 36px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur: 180ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --ground: #0e1114;
+    --surface: #161a1f;
+    --surface-sunk: #12151a;
+    --surface-hover: #1c2127;
+    --ink: #e3e8ec;
+    --ink-2: #a6afb8;
+    --ink-3: #7c868f;
+    --line: #262c33;
+    --line-soft: #1f242a;
+    --line-strong: #39414a;
+    --rail: #0b0e10;
+    --rail-raised: #171b20;
+    --rail-hover: #13171b;
+    --rail-ink: #e3e8ec;
+    --rail-ink-2: #8d97a1;
+    --rail-line: #1e2329;
+    --blue: #5b9bff;
+    --blue-deep: #8db8ff;
+    --blue-light: #8db8ff;
+    --red: #ff6b5b;
+    --red-deep: #ff8f82;
+    --yellow: #f2c94c;
+    --yellow-deep: #f2c94c;
+    --green: #3fcf8e;
+    --green-deep: #6fe0ac;
+    --tint-blue: #14233a;
+    --tint-red: #35191a;
+    --tint-yellow: #2e2713;
+    --tint-green: #11291e;
+    --on-accent: #07111f;
+    --on-ink: #0e1114;
+    --overlay: rgb(0 0 0 / 0.6);
+    --shadow-pop: 0 12px 36px -8px rgb(0 0 0 / 0.7), 0 0 0 1px #2c333b;
+    --selection: #23406b;
+    --scrollbar: #39414a;
+    --code-bg: #0b0e10;
+    --code-ink: #d9dfe4;
+    --series-wan: var(--trace-wan);
+    --series-wan-up: var(--trace-wan-up);
+    --series-lan: var(--trace-lan);
+    --series-5g: var(--trace-5g);
+    --series-2g: var(--trace-2g);
+    --series-6g: var(--trace-6g);
+    --chart-down: #5a94ee;
+    --chart-up: #d47c45;
+  }
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ground: #0e1114;
+  --surface: #161a1f;
+  --surface-sunk: #12151a;
+  --surface-hover: #1c2127;
+  --ink: #e3e8ec;
+  --ink-2: #a6afb8;
+  --ink-3: #7c868f;
+  --line: #262c33;
+  --line-soft: #1f242a;
+  --line-strong: #39414a;
+  --rail: #0b0e10;
+  --rail-raised: #171b20;
+  --rail-hover: #13171b;
+  --rail-ink: #e3e8ec;
+  --rail-ink-2: #8d97a1;
+  --rail-line: #1e2329;
+  --blue: #5b9bff;
+  --blue-deep: #8db8ff;
+  --blue-light: #8db8ff;
+  --red: #ff6b5b;
+  --red-deep: #ff8f82;
+  --yellow: #f2c94c;
+  --yellow-deep: #f2c94c;
+  --green: #3fcf8e;
+  --green-deep: #6fe0ac;
+  --tint-blue: #14233a;
+  --tint-red: #35191a;
+  --tint-yellow: #2e2713;
+  --tint-green: #11291e;
+  --on-accent: #07111f;
+  --on-ink: #0e1114;
+  --overlay: rgb(0 0 0 / 0.6);
+  --shadow-pop: 0 12px 36px -8px rgb(0 0 0 / 0.7), 0 0 0 1px #2c333b;
+  --selection: #23406b;
+  --scrollbar: #39414a;
+  --code-bg: #0b0e10;
+  --code-ink: #d9dfe4;
+  --series-wan: var(--trace-wan);
+  --series-wan-up: var(--trace-wan-up);
+  --series-lan: var(--trace-lan);
+  --series-5g: var(--trace-5g);
+  --series-2g: var(--trace-2g);
+  --series-6g: var(--trace-6g);
+  --chart-down: #5a94ee;
+  --chart-up: #d47c45;
+}

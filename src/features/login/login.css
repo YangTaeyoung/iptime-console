@@ -1,0 +1,185 @@
+.login {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: var(--s-5) max(16px, env(safe-area-inset-right, 0px)) var(--s-5) max(16px, env(safe-area-inset-left, 0px));
+  background: var(--ground);
+}
+.login-frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  width: min(920px, 100%);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgb(10 14 18 / 0.06), 0 18px 48px -24px rgb(10 14 18 / 0.25);
+}
+.login-scope {
+  display: grid;
+  align-content: space-between;
+  gap: var(--s-4);
+  padding: var(--s-5);
+  background: var(--scope-bg);
+  color: var(--scope-ink);
+}
+.login-scope-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+.login-scope-head .brand-mark rect:first-child {
+  stroke: var(--scope-axis);
+}
+.login-scope-name {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.login-scope-sub {
+  font-size: 0.75rem;
+  color: var(--scope-ink-2);
+}
+.login-readout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--scope-axis);
+  border-radius: var(--r-l);
+}
+.login-readout > div {
+  padding: 10px 12px;
+  min-width: 0;
+}
+.login-readout > div + div {
+  border-left: 1px solid var(--scope-axis);
+}
+.login-readout dt {
+  font-size: 0.6875rem;
+  color: var(--scope-ink-2);
+}
+.login-readout dd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.login-card {
+  display: grid;
+  align-content: center;
+  gap: var(--s-4);
+  padding: var(--s-7) var(--s-6);
+}
+.login-head {
+  display: grid;
+  gap: var(--s-2);
+  margin-bottom: var(--s-1);
+}
+.login-mark {
+  display: none;
+}
+.login-head h1 {
+  font-size: 1.5rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+.login-head p {
+  color: var(--ink-2);
+}
+.login-submit {
+  height: 44px;
+}
+.login-foot {
+  font-size: var(--t-s);
+  color: var(--ink-3);
+}
+.login-foot a {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 600;
+}
+
+/* 일러스트 */
+.ill-house {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.ill-label {
+  fill: var(--scope-ink-2);
+  font-family: var(--font);
+  font-size: 11px;
+}
+.ill-label-wan {
+  fill: var(--trace-wan);
+}
+.ill-wave {
+  opacity: 0.25;
+  animation: ill-wave 2.4s ease-in-out infinite;
+}
+@keyframes ill-wave {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  40% {
+    opacity: 0.95;
+  }
+}
+.ill-flow {
+  animation: ill-flow 1.6s linear infinite;
+}
+@keyframes ill-flow {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ill-wave,
+  .ill-flow {
+    animation: none;
+    opacity: 0.7;
+  }
+  .ill-pulse {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .login {
+    place-items: start center;
+  }
+  .login-frame {
+    grid-template-columns: 1fr;
+  }
+  .login-scope {
+    order: 2;
+  }
+  .login-scope .ill-house,
+  .login-scope-head {
+    display: none;
+  }
+  .login-card {
+    padding: var(--s-6) var(--s-5);
+  }
+  .login-mark {
+    display: block;
+  }
+}
+
+.login-options {
+  display: grid;
+  gap: var(--s-2);
+}
+.login-option-note {
+  margin-left: 28px;
+  font-size: var(--t-s);
+  line-height: 1.5;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}

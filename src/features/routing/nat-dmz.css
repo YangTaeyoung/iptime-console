@@ -1,0 +1,35 @@
+.nd-meter {
+  display: grid;
+  gap: var(--s-2);
+  max-width: 520px;
+}
+.nd-meter-track {
+  height: 8px;
+  background: var(--surface-sunk);
+  border: 1px solid var(--line);
+}
+.nd-meter-fill {
+  height: 100%;
+  background: var(--ink);
+}
+.nd-meter-fill.is-warn {
+  background: var(--yellow);
+}
+.nd-meter-fill.is-bad {
+  background: var(--red);
+}
+.nd-meter-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--t-s);
+  color: var(--ink-2);
+}
+.nd-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+}
+.nd-meter {
+  margin-bottom: var(--s-4);
+}

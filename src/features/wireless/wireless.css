@@ -1,0 +1,351 @@
+.wl-band-mark {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  flex: none;
+}
+
+.wl-band-title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.wl-confirm {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.wl-muted {
+  color: var(--ink-3);
+  font-weight: 400;
+}
+
+.wl-dim {
+  opacity: 0.45;
+}
+
+.wl-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.wl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  padding: var(--s-3) 0;
+}
+
+/* ---------- 칸 그리드 ---------- */
+.wl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.wl-cell {
+  display: grid;
+  align-content: start;
+  gap: var(--s-2);
+  padding: var(--s-4);
+  background: var(--surface);
+  min-width: 0;
+}
+.wl-cell-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  font-weight: 800;
+}
+.wl-big {
+  font-size: var(--t-l);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.wl-big small {
+  margin-left: 4px;
+  font-size: var(--t-s);
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.wl-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px var(--s-3);
+  font-size: var(--t-s);
+}
+.wl-facts dt {
+  color: var(--ink-3);
+}
+.wl-facts dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 폼 안의 묶음 ---------- */
+.wl-block {
+  padding: var(--s-4) 0 var(--s-2);
+  border-top: 1px solid var(--line);
+}
+.wl-block:first-child {
+  border-top: 0;
+}
+.wl-block-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  font-size: var(--t-m);
+  font-weight: 800;
+}
+.wl-block-desc {
+  font-weight: 400;
+  margin-top: 2px;
+  color: var(--ink-2);
+  font-size: var(--t-s);
+}
+.wl-block-body {
+  margin-top: var(--s-1);
+}
+
+/* ---------- 채널 검색 ---------- */
+.wl-scan-bar {
+  position: relative;
+  width: 100%;
+  min-width: 80px;
+  height: 8px;
+  background: var(--line-soft);
+}
+.wl-scan-bar span {
+  position: absolute;
+  inset: 0 auto 0 0;
+}
+.wl-ssids {
+  color: var(--ink-2);
+  font-size: var(--t-s);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- WPS ---------- */
+.wl-wps-time {
+  font-size: var(--t-xl);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.wl-progress {
+  height: 6px;
+  background: var(--line-soft);
+}
+.wl-progress span {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transition: width 1s linear;
+}
+
+/* ---------- 메시 토폴로지 ---------- */
+.wl-topo {
+  display: grid;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.wl-topo-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border-top: 1px solid var(--line-soft);
+}
+.wl-topo-row:first-child {
+  border-top: 0;
+}
+.wl-topo-indent {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-width: 0;
+}
+.wl-topo-elbow {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -14px;
+  border-left: 2px solid var(--ink-3);
+  border-bottom: 2px solid var(--ink-3);
+}
+.wl-topo-elbow.is-wireless {
+  border-style: dashed;
+}
+.wl-topo-name {
+  display: grid;
+  min-width: 0;
+}
+.wl-topo-name strong {
+  font-weight: 800;
+}
+.wl-topo-name span {
+  color: var(--ink-3);
+  font-size: var(--t-s);
+}
+.wl-topo-link {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--t-s);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.wl-node-square {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background: var(--ink);
+}
+.wl-node-square.is-agent {
+  background: transparent;
+  border: 2px solid var(--ink);
+}
+.wl-node-square.is-off {
+  border-color: var(--ink-3);
+  background: transparent;
+}
+
+.wl-nodes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.wl-node {
+  display: grid;
+  align-content: start;
+  gap: var(--s-3);
+  padding: var(--s-4) var(--s-5);
+  background: var(--surface);
+  min-width: 0;
+}
+.wl-node-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+.wl-node-title {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--t-l);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.wl-node-sub {
+  margin-top: 2px;
+  color: var(--ink-3);
+  font-size: var(--t-s);
+}
+.wl-node-label {
+  margin-bottom: var(--s-1);
+  color: var(--ink-3);
+  font-size: var(--t-s);
+  font-weight: 700;
+}
+.wl-radios {
+  display: grid;
+  gap: 1px;
+  background: var(--line-soft);
+  border: 1px solid var(--line-soft);
+}
+.wl-radio {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 6px var(--s-3);
+  background: var(--surface);
+  font-size: var(--t-s);
+  font-variant-numeric: tabular-nums;
+}
+.wl-radio strong {
+  font-weight: 700;
+}
+.wl-ports {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line-soft);
+  border: 1px solid var(--line-soft);
+}
+.wl-port {
+  display: grid;
+  gap: 2px;
+  padding: 6px var(--s-2);
+  background: var(--surface);
+  font-size: var(--t-s);
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+  border-top: 3px solid transparent;
+}
+.wl-port b {
+  font-weight: 800;
+}
+.wl-port.is-up {
+  border-top-color: var(--series-lan);
+}
+.wl-port.is-up.is-uplink {
+  border-top-color: var(--ink);
+}
+.wl-port.is-down {
+  color: var(--ink-3);
+}
+
+.wl-days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+
+.wl-range {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  max-width: 420px;
+}
+.wl-range input[type='range'] {
+  flex: 1;
+  accent-color: var(--ink);
+}
+.wl-range output {
+  min-width: 72px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 720px) {
+  .wl-topo-row {
+    grid-template-columns: 1fr;
+  }
+  .wl-topo-link {
+    justify-content: flex-start;
+  }
+  .wl-ports {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

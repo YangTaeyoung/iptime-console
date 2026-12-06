@@ -1,0 +1,19 @@
+node_modules
+dist
+*.tsbuildinfo
+.env.local
+.env.*.local
+.DS_Store
+
+# 실제 공유기 응답·개인 배포 설정은 올리지 않는다
+fixtures/
+PRODUCT.md
+.impeccable/
+deploy/deploy.sh
+deploy/mcp.env
+deploy/mcp-data/
+mcp-data/
+mcp.env
+
+# scripts/build-oui.mjs 로 만든다
+mcp/data/oui.json
