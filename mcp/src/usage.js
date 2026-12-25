@@ -18,7 +18,21 @@ function stationCounters(s) {
   }
 }
 
-const delta = (cur, prev, reset) => (reset || cur < prev ? cur : cur - prev)
+/** 실제로 나올 수 있는 최대 속도(bps). 인터넷·LAN·메시 유선 구간이 모두 1Gbps 라 무선 기기에도 같은 값을 쓴다. */
+const MAX_BPS = 1.1e9
+
+/**
+ * 누적 카운터 두 값의 차이. 값이 줄었으면 초기화된 것으로 보고 현재 값을 쓴다.
+ * 공유기는 가끔 한 기기의 카운터를 한 번만 수백 GB 높게 돌려주고 다음에 원래 값으로 되돌린다.
+ * 이때 오를 때는 차이가, 내릴 때는 누적값 전체가 더해지므로, 경과 시간에 나올 수 없는 양은 버린다.
+ */
+export function delta(cur, prev, reset, maxBytes) {
+  const d = reset || cur < prev ? cur : cur - prev
+  return d <= maxBytes ? d : 0
+}
+
+/** 측정 시각과 카운터 갱신 시각이 어긋날 수 있어 30초를 더 준다. */
+const maxBytes = (elapsedMs) => (MAX_BPS / 8) * (elapsedMs / 1000 + 30)
 
 const emptyDay = (date) => ({
   date,
@@ -76,6 +90,7 @@ export class UsageRecorder {
       this.router.call('easymesh/show/agent').catch(() => null),
     ])
     const now = new Date()
+    const at = now.getTime()
     const day = await this.load(dayOf(now))
     const h = hourOf(now)
     const nodeName = new Map(
@@ -84,10 +99,11 @@ export class UsageRecorder {
 
     const wan = ports.find((p) => p.type === 'wan')
     if (wan) {
-      const cur = { down: Number(wan.rx.byte), up: Number(wan.tx.byte) }
+      const cur = { down: Number(wan.rx.byte), up: Number(wan.tx.byte), at }
       if (this.prevWan) {
-        const dd = delta(cur.down, this.prevWan.down, false)
-        const du = delta(cur.up, this.prevWan.up, false)
+        const max = maxBytes(at - this.prevWan.at)
+        const dd = delta(cur.down, this.prevWan.down, false, max)
+        const du = delta(cur.up, this.prevWan.up, false, max)
         day.wan.down += dd
         day.wan.up += du
         day.hours[h].down += dd
@@ -100,13 +116,14 @@ export class UsageRecorder {
     for (const s of stations) {
       const mac = String(s.mac).toUpperCase()
       seen.add(mac)
-      const cur = stationCounters(s)
+      const cur = { ...stationCounters(s), at }
       const prev = this.prevStations.get(mac)
       this.prevStations.set(mac, cur)
       if (!prev) continue
       const reset = cur.session >= 0 && prev.session >= 0 && cur.session < prev.session
-      const dd = delta(cur.down, prev.down, reset)
-      const du = delta(cur.up, prev.up, reset)
+      const max = maxBytes(at - prev.at)
+      const dd = delta(cur.down, prev.down, reset, max)
+      const du = delta(cur.up, prev.up, reset, max)
       if (!dd && !du) continue
       const dev = (day.devices[mac] ??= { name: null, node: null, down: 0, up: 0, hours: Array.from({ length: 24 }, () => [0, 0]) })
       dev.name = s.info?.name || s.info?.product_name || dev.name

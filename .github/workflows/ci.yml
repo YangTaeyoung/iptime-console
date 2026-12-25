@@ -35,3 +35,4 @@ jobs:
       - run: npm ci
       - name: Syntax check
         run: for f in src/*.js scripts/*.mjs; do node --check "$f"; done
+      - run: npm test
